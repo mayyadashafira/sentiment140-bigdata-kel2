@@ -1,0 +1,5 @@
+peran,berhasil,ditolak
+spark-worker (read-only),12,0
+spark-driver (read-only),12,0
+dashboard-streamlit (agregat),5,0
+eksternal / tulis tanpa izin,0,4

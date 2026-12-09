@@ -1,0 +1,24 @@
+{
+  "sklearn_version": "1.6.1",
+  "n_rows": 1600000,
+  "n_train": 1280000,
+  "n_test": 320000,
+  "n_features": 262144,
+  "lr_C": 7.8125e-05,
+  "models": {
+    "lr": {
+      "accuracy": 0.7684,
+      "precision": 0.7522,
+      "recall": 0.8006,
+      "f1": 0.7757,
+      "auc": 0.8423
+    },
+    "nb": {
+      "accuracy": 0.748,
+      "precision": 0.7494,
+      "recall": 0.7451,
+      "f1": 0.7473,
+      "auc": 0.802
+    }
+  }
+}

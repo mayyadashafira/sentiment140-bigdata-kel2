@@ -1,0 +1,11 @@
+# Dataset mentah berukuran besar & rahasia lokal (JANGAN di-push ke GitHub)
+spark-docker/data/*.csv
+spark-docker/data/*.zip
+spark-docker/.env
+.env
+
+# Python cache
+__pycache__/
+*.py[cod]
+.venv/
+venv/

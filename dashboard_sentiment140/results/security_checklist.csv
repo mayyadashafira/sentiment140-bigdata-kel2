@@ -1,0 +1,9 @@
+No,Item,Status,Bukti
+1,Bucket tidak dapat diakses publik,BELUM DIUJI,mis. gcloud storage buckets describe gs://BUCKET --format='value(iamConfiguration.publicAccessPrevention)'
+2,Service account klaster hanya dapat membaca raw/ (tanpa hapus),BELUM DIUJI,uji baca raw/ berhasil dan hapus objek ditolak dengan service account klaster
+3,Akun tanpa izin ditolak saat mengakses raw/,BELUM DIUJI,akun tanpa izin menerima 403 saat membuka raw/
+4,Parameter enkripsi Spark aktif pada konfigurasi tereksekusi,LULUS,"spark.authenticate, spark.network.crypto.enabled, spark.io.encryption.enabled = true pada run S5"
+5,Spark UI tidak dapat diakses dari alamat luar tim,BELUM DIUJI,akses Spark UI dari IP luar tim gagal (aturan firewall)
+6,curated/ dan dasbor tidak memuat kolom user,LULUS,"kolom curated/: ['synthetic_id', 'date', 'label', 'clean_text']"
+7,Checksum SHA-256 berkas data sesuai,BELUM DIVERIFIKASI,SHA-256 = 08cba6317a49528f...
+8,Audit log mencatat akses ke raw/,BELUM DIUJI,Cloud Audit Logs (Data Access) mencatat akses ke raw/

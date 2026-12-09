@@ -1,0 +1,47 @@
+# Klaster Spark standalone: 1 master + N worker (skala dengan --scale worker=N), tiap worker dibatasi 1 core.
+name: s140-spark
+
+x-spark: &spark
+  image: s140-spark:latest
+  build: .
+  networks: [spark]
+
+services:
+  master:
+    <<: *spark
+    hostname: master
+    command: ["bash", "-c", "exec $$SPARK_HOME/bin/spark-class org.apache.spark.deploy.master.Master --host master --port 7077 --webui-port 8080"]
+    environment:
+      SPARK_DAEMON_MEMORY: 512m
+      SPARK_MASTER_OPTS: ${SPARK_AUTH_OPTS:-}
+    ports:
+      - "127.0.0.1:8080:8080"      # UI master hanya bisa dibuka dari laptop ini; port 7077 sengaja tidak dipublikasikan
+
+  worker:
+    <<: *spark
+    depends_on: [master]
+    command: ["bash", "-c", "exec $$SPARK_HOME/bin/spark-class org.apache.spark.deploy.worker.Worker spark://master:7077 --host $$(hostname -i) --cores 1 --memory $${WORKER_MEM:-3g} --webui-port 8081"]
+    environment:
+      WORKER_MEM: ${WORKER_MEM:-3g}
+      SPARK_DAEMON_MEMORY: 512m
+      SPARK_WORKER_OPTS: ${SPARK_AUTH_OPTS:-}
+    cpus: 1                          # batas CPU nyata per worker (cgroup), bukan sekadar label
+    mem_limit: ${WORKER_LIMIT:-4500m}
+    volumes:
+      - ./data:/data:ro
+
+  driver:
+    <<: *spark
+    profiles: ["job"]                # tidak ikut menyala pada `docker compose up`
+    depends_on: [master]
+    entrypoint: ["/usr/local/bin/driver_entry.sh"]
+    environment:
+      EXECUTOR_MEM: ${WORKER_MEM:-3g}
+      SPARK_AUTH_SECRET: ${SPARK_AUTH_SECRET:-}
+    volumes:
+      - ./data:/data:ro
+      - ./benchmark_job.py:/work/benchmark_job.py:ro
+      - ./results:/work/results
+
+networks:
+  spark: {}
